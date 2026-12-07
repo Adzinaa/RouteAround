@@ -1,0 +1,71 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "reason": "roadworks",
+        "description": "Lucrari termoficare pe banda 1 si 2 - Bd. Iuliu Maniu",
+        "start_date": "2026-12-01T08:00:00Z",
+        "end_date": "2026-12-28T20:00:00Z",
+        "user_id": "seed_admin"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [26.0518, 44.4342],
+          [26.0562, 44.4345]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "reason": "event",
+        "description": "Eveniment pietonal de weekend - Calea Victoriei",
+        "start_date": "2026-12-05T09:00:00Z",
+        "end_date": "2026-12-20T22:00:00Z",
+        "user_id": "seed_admin"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [26.0965, 44.4362],
+          [26.0942, 44.4418]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "reason": "accident",
+        "description": "Accident rutier, circulatie blocata pe sensul spre Piata Unirii",
+        "start_date": "2026-12-07T07:30:00Z",
+        "end_date": "2026-12-15T18:00:00Z",
+        "user_id": "seed_admin"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [26.1035, 44.4272],
+          [26.1108, 44.4268]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "reason": "flood",
+        "description": "Acumulare de apa la pasajul rutier - Sos. Stefan cel Mare",
+        "start_date": "2026-12-06T14:00:00Z",
+        "end_date": "2026-12-18T14:00:00Z",
+        "user_id": "seed_admin"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [26.1062, 44.4525],
+          [26.1145, 44.4521]
+        ]
+      }
+    }
