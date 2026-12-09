@@ -19,7 +19,7 @@
     "@angular/material": "^21.2.14",
     "@angular/platform-browser": "^21.2.0",
     "@angular/router": "^21.2.0",
-    "@arcgis/core": "^5.2.12",
+    "@arcgis/core": "^5.2.13",
     "chart.js": "^4.6.3",
     "firebase": "^13.4.0",
     "rxjs": "~7.8.0",
