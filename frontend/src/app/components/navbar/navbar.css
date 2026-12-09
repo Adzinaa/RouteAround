@@ -1,0 +1,43 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding: 0 20px;
+  background-color: #1e293b;
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+.brand {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.nav-links,
+.nav-auth {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.navbar a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.navbar a:hover,
+.navbar a.active {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn-register {
+  padding: 6px 12px;
+  background-color: #2563eb;
+  color: #ffffff !important;
+  border-radius: 6px;
+}

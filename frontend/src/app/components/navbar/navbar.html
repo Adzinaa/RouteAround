@@ -1,1 +1,16 @@
-<p>navbar works!</p>
+<nav class="navbar">
+  <a routerLink="/" class="brand">RouteAround</a>
+
+  <div class="nav-links">
+    <a routerLink="/map" routerLinkActive="active">Hartă</a>
+    <a routerLink="/report-closure" routerLinkActive="active">Raportează</a>
+    <a routerLink="/my-reports" routerLinkActive="active">Raportările mele</a>
+    <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+    <a routerLink="/admin" routerLinkActive="active">Admin</a>
+  </div>
+
+  <div class="nav-auth">
+    <a routerLink="/login" routerLinkActive="active">Autentificare</a>
+    <a routerLink="/register" routerLinkActive="active" class="btn-register">Înregistrare</a>
+  </div>
+</nav>
