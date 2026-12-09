@@ -1,1 +1,65 @@
-<div #mapViewNode class="map-container"></div>
+<div class="map-wrapper">
+  <div #mapViewNode class="map-view"></div>
+
+  <aside class="filter-panel" [class.collapsed]="isPanelCollapsed">
+    <div class="filter-header">
+      <div>
+        <h3>Filtrare restricții</h3>
+        <span class="count-badge">{{ visibleCount }} afișate</span>
+      </div>
+      <button
+        type="button"
+        class="btn-toggle"
+        (click)="isPanelCollapsed = !isPanelCollapsed"
+        [attr.aria-expanded]="!isPanelCollapsed"
+      >
+        {{ isPanelCollapsed ? 'Extinde' : 'Restrânge' }}
+      </button>
+    </div>
+
+    @if (!isPanelCollapsed) {
+      <div class="filter-section">
+        <span class="section-label">Valabilitate</span>
+        <div class="validity-grid">
+          @for (option of validityOptions; track option.value) {
+            <button
+              type="button"
+              class="validity-btn"
+              [class.active]="validityFilter === option.value"
+              (click)="setValidityFilter(option.value)"
+            >
+              {{ option.label }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="section-row">
+          <span class="section-label">Motiv restricție</span>
+          <button type="button" class="btn-link" (click)="selectAllReasons()">Toate</button>
+        </div>
+
+        <div class="reason-list">
+          @for (item of reasonOptions; track item.value) {
+            <label class="reason-item">
+              <input
+                type="checkbox"
+                [checked]="selectedReasons.has(item.value)"
+                (change)="toggleReason(item.value)"
+              />
+              <span class="color-dot" [style.background-color]="item.color"></span>
+              <span>{{ item.label }}</span>
+            </label>
+          }
+        </div>
+      </div>
+
+      @if (hasActiveFilters) {
+        <button type="button" class="btn-reset" (click)="resetFilters()">
+          Resetează filtrele
+        </button>
+      }
+    }
+  </aside>
+</div>
