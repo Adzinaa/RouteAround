@@ -1,0 +1,169 @@
+.report-container {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 24px;
+}
+
+h1 {
+  color: #1e293b;
+}
+
+h2 {
+  margin: 0 0 8px;
+  color: #1e293b;
+}
+
+h3 {
+  color: #334155;
+  margin: 16px 0 4px;
+  font-size: 17px;
+}
+
+.map-view {
+  width: 100%;
+  height: 450px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.map-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.map-controls span {
+  margin-right: auto;
+  color: #334155;
+}
+
+button {
+  padding: 10px 16px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+
+.btn-reset {
+  background: #dc2626;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.hint {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.success {
+  color: #16a34a;
+  font-weight: 500;
+}
+
+.error {
+  color: #dc2626;
+  padding: 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 24px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+label {
+  font-weight: 500;
+  color: #334155;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 15px;
+  font-family: inherit;
+  background: white;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #93c5fd;
+  border-color: #2563eb;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.character-count {
+  text-align: right;
+  color: #64748b;
+}
+
+.date-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-current-time {
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+  align-self: flex-start;
+  font-size: 13px;
+}
+
+.btn-submit {
+  margin-top: 12px;
+  padding: 14px;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+@media (max-width: 600px) {
+  .date-row {
+    grid-template-columns: 1fr;
+  }
+
+  .report-container {
+    padding: 16px;
+  }
+
+  .map-view {
+    height: 350px;
+  }
+}
