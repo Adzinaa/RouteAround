@@ -41,3 +41,21 @@
   color: #ffffff !important;
   border-radius: 6px;
 }
+
+.user-name {
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.btn-logout {
+  padding: 6px 12px;
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-logout:hover {
+  background-color: #b91c1c;
+}
