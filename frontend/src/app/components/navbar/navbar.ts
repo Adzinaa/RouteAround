@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+
+import { Auth } from '../../services/auth';
 
 @Component({
   selector: 'app-navbar',
@@ -7,4 +9,22 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
-export class Navbar {}
+export class Navbar {
+
+  readonly auth = inject(Auth);
+  private readonly router = inject(Router);
+
+  async logout(): Promise<void> {
+
+    const confirmed = window.confirm(
+      'Ești sigur că vrei să te deconectezi?'
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    await this.auth.logout();
+    await this.router.navigate(['/login']);
+  }
+}

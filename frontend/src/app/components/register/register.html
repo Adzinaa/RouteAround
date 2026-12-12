@@ -1,1 +1,60 @@
-<p>register works!</p>
+<div class="register-container">
+
+  <h1>Înregistrare</h1>
+  <p>Creează un cont RouteAround.</p>
+
+  <form #registerForm="ngForm" (ngSubmit)="register()">
+
+    <label>Nume</label>
+    <input
+      type="text"
+      name="name"
+      [(ngModel)]="name"
+      required
+    />
+
+    <label>Email</label>
+    <input
+      type="email"
+      name="email"
+      [(ngModel)]="email"
+      required
+      email
+    />
+
+    <label>Parolă</label>
+    <input
+      type="password"
+      name="password"
+      [(ngModel)]="password"
+      required
+      minlength="6"
+    />
+
+    <label>Confirmă parola</label>
+    <input
+      type="password"
+      name="confirmPassword"
+      [(ngModel)]="confirmPassword"
+      required
+    />
+
+    @if (errorMessage) {
+      <p class="error">{{ errorMessage }}</p>
+    }
+
+    <button
+      type="submit"
+      [disabled]="registerForm.invalid || loading"
+    >
+      {{ loading ? 'Se creează contul...' : 'Înregistrare' }}
+    </button>
+
+  </form>
+
+  <p>
+    Ai deja un cont?
+    <a routerLink="/login">Autentifică-te</a>
+  </p>
+
+</div>
