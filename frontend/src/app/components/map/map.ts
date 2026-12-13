@@ -9,6 +9,9 @@ import UniqueValueRenderer from '@arcgis/core/renderers/UniqueValueRenderer';
 import SizeVariable from '@arcgis/core/renderers/visualVariables/SizeVariable';
 import SimpleLineSymbol from '@arcgis/core/symbols/SimpleLineSymbol';
 import { environment } from '../../../environments/environment';
+import Search from '@arcgis/core/widgets/Search';
+import LocatorSearchSource from '@arcgis/core/widgets/Search/LocatorSearchSource';
+import Extent from '@arcgis/core/geometry/Extent';
 
 type ValidityMode = 'active' | 'upcoming' | 'expired' | 'all';
 
@@ -126,6 +129,7 @@ export class Map implements OnInit, OnDestroy {
 
     this.setupHoverHighlight(this.closuresLayer);
     this.initLayerFiltering();
+    this.addSearch();
   }
 
   private async initLayerFiltering(): Promise<void> {
@@ -370,6 +374,38 @@ export class Map implements OnInit, OnDestroy {
       return 'Expirată';
     }
     return String(value);
+  }
+
+  // bara de cautare pentru adrese din bucuresti (t17)
+  private addSearch(): void {
+    if (!this.view) return;
+
+    // zona bucurestiului, ca sa nu caute in alte orase
+    const bucuresti = new Extent({
+      xmin: 25.95,
+      ymin: 44.33,
+      xmax: 26.25,
+      ymax: 44.55,
+      spatialReference: { wkid: 4326 },
+    });
+
+    const search = new Search({
+      view: this.view,
+      includeDefaultSources: false,
+      popupEnabled: false,
+      sources: [
+        new LocatorSearchSource({
+          url: 'https://geocode-api.arcgis.com/arcgis/rest/services/World/GeocodeServer',
+          name: 'Adrese din București',
+          placeholder: 'Caută o adresă din București',
+          countryCode: 'ROU',
+          filter: { geometry: bucuresti },
+          maxSuggestions: 6,
+        }),
+      ],
+    });
+
+    this.view.ui.add(search, { position: 'top-left', index: 0 });
   }
 
   ngOnDestroy(): void {
