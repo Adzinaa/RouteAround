@@ -13,6 +13,10 @@ import Search from '@arcgis/core/widgets/Search';
 import LocatorSearchSource from '@arcgis/core/widgets/Search/LocatorSearchSource';
 import Extent from '@arcgis/core/geometry/Extent';
 import Locate from '@arcgis/core/widgets/Locate';
+import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
+import Point from '@arcgis/core/geometry/Point';
+import SimpleMarkerSymbol from '@arcgis/core/symbols/SimpleMarkerSymbol';
+import { RoutingService } from '../../services/routing';
 
 type ValidityMode = 'active' | 'upcoming' | 'expired' | 'all';
 
@@ -65,6 +69,14 @@ export class Map implements OnInit, OnDestroy {
   visibleCount = 0;
   isPanelCollapsed = false;
 
+  // rutare (t19)
+  private routingService = inject(RoutingService);
+  private routeLayer = new GraphicsLayer();
+  private plecare?: Point;
+  routeMode = false;
+  routeMessage = '';
+  hasRoute = false;
+
   get hasActiveFilters(): boolean {
     return (
       this.validityFilter !== 'active' ||
@@ -115,7 +127,7 @@ export class Map implements OnInit, OnDestroy {
 
     const map = new ArcGISMap({
       basemap: 'arcgis/navigation',
-      layers: [this.closuresLayer],
+      layers: [this.closuresLayer, this.routeLayer],
     });
 
     this.view = new MapView({
@@ -132,6 +144,7 @@ export class Map implements OnInit, OnDestroy {
     this.initLayerFiltering();
     this.addSearch();
     this.addLocate();
+    this.setupRouting();
   }
 
   private async initLayerFiltering(): Promise<void> {
@@ -421,6 +434,73 @@ export class Map implements OnInit, OnDestroy {
     });
 
     this.view.ui.add(locate, 'top-left');
+  }
+
+  // click pe harta: primul click e plecarea, al doilea destinatia (t19)
+  private setupRouting(): void {
+    if (!this.view) return;
+
+    this.view.on('click', async (event) => {
+      if (!this.routeMode) return;
+      // in modul traseu nu deschidem popup-urile
+      event.stopPropagation();
+
+      const punct = event.mapPoint;
+      if (!punct) return;
+
+      if (!this.plecare) {
+        this.plecare = punct;
+        this.routeLayer.add(this.punctPeHarta(punct, '#16a34a'));
+        this.routeMessage = 'Acum dă click pe destinație.';
+        this.cdr.detectChanges();
+        return;
+      }
+
+      const plecare = this.plecare;
+      this.routeLayer.add(this.punctPeHarta(punct, '#dc2626'));
+      this.routeMode = false;
+      this.routeMessage = 'Se calculează traseul...';
+      this.cdr.detectChanges();
+
+      try {
+        const rezultat = await this.routingService.calculeazaTraseu(plecare, punct);
+        rezultat.traseu.symbol = new SimpleLineSymbol({ color: '#2563eb', width: 5 });
+        this.routeLayer.add(rezultat.traseu);
+        this.routeMessage = `${rezultat.km.toFixed(1)} km · ${Math.round(rezultat.minute)} min`;
+        this.hasRoute = true;
+      } catch {
+        this.routeMessage = 'Nu s-a putut calcula traseul.';
+        this.hasRoute = true;
+      }
+      this.cdr.detectChanges();
+    });
+  }
+
+  // butonul calculeaza traseu
+  startRoute(): void {
+    this.clearRoute();
+    this.routeMode = true;
+    this.routeMessage = 'Dă click pe hartă pe punctul de plecare.';
+  }
+
+  // sterge punctele si traseul de pe harta
+  clearRoute(): void {
+    this.routeLayer.removeAll();
+    this.plecare = undefined;
+    this.routeMode = false;
+    this.routeMessage = '';
+    this.hasRoute = false;
+  }
+
+  private punctPeHarta(punct: Point, culoare: string): Graphic {
+    return new Graphic({
+      geometry: punct,
+      symbol: new SimpleMarkerSymbol({
+        color: culoare,
+        size: 12,
+        outline: { color: '#ffffff', width: 2 },
+      }),
+    });
   }
 
   ngOnDestroy(): void {
