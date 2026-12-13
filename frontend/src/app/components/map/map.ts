@@ -12,6 +12,7 @@ import { environment } from '../../../environments/environment';
 import Search from '@arcgis/core/widgets/Search';
 import LocatorSearchSource from '@arcgis/core/widgets/Search/LocatorSearchSource';
 import Extent from '@arcgis/core/geometry/Extent';
+import Locate from '@arcgis/core/widgets/Locate';
 
 type ValidityMode = 'active' | 'upcoming' | 'expired' | 'all';
 
@@ -130,6 +131,7 @@ export class Map implements OnInit, OnDestroy {
     this.setupHoverHighlight(this.closuresLayer);
     this.initLayerFiltering();
     this.addSearch();
+    this.addLocate();
   }
 
   private async initLayerFiltering(): Promise<void> {
@@ -406,6 +408,19 @@ export class Map implements OnInit, OnDestroy {
     });
 
     this.view.ui.add(search, { position: 'top-left', index: 0 });
+  }
+
+  // butonul care arata locatia curenta pe harta (t18)
+  private addLocate(): void {
+    if (!this.view) return;
+
+    const locate = new Locate({
+      view: this.view,
+      scale: 5000,
+      popupEnabled: false,
+    });
+
+    this.view.ui.add(locate, 'top-left');
   }
 
   ngOnDestroy(): void {
