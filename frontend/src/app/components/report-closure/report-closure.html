@@ -1,1 +1,195 @@
-<p>report-closure works!</p>
+<div class="report-container">
+
+  <h1>Raportează o stradă închisă</h1>
+
+  <p>
+    Selectează pe hartă punctele segmentului
+    de stradă închis.
+  </p>
+
+  <div #mapViewNode class="map-view"></div>
+
+  <div class="map-controls">
+
+    <span>
+      Puncte selectate: {{ points.length }}
+    </span>
+
+    <button
+      type="button"
+      (click)="undoLastPoint()"
+      [disabled]="points.length === 0"
+    >
+      Anulează ultimul punct
+    </button>
+
+    <button
+      type="button"
+      class="btn-reset"
+      (click)="resetSegment()"
+      [disabled]="points.length === 0"
+    >
+      Resetează
+    </button>
+
+  </div>
+
+  @if (points.length < 2) {
+    <p class="hint">
+      Selectează cel puțin două puncte.
+    </p>
+  } @else {
+    <p class="success">
+      Segment selectat cu succes.
+    </p>
+  }
+
+  <form #reportForm="ngForm" (ngSubmit)="submitReport()">
+
+    <h2>Detaliile restricției</h2>
+
+    <label for="reason">Motivul închiderii *</label>
+
+    <select
+      id="reason"
+      name="reason"
+      [(ngModel)]="reason"
+      required
+    >
+      <option value="roadworks">Lucrări rutiere</option>
+      <option value="event">Eveniment</option>
+      <option value="accident">Accident rutier</option>
+      <option value="flood">Inundație</option>
+    </select>
+
+    <label for="description">Descriere *</label>
+
+    <textarea
+      id="description"
+      name="description"
+      [(ngModel)]="description"
+      placeholder="Descrie motivul închiderii..."
+      maxlength="250"
+      rows="4"
+      required
+    ></textarea>
+
+    <small class="character-count">
+      {{ description.length }}/250 caractere
+    </small>
+
+    <h3>Începutul restricției</h3>
+
+    <div class="date-row">
+
+      <div class="form-field">
+
+        <label for="startDate">Data de început *</label>
+
+        <input
+          id="startDate"
+          type="date"
+          name="startDate"
+          [(ngModel)]="startDate"
+          (ngModelChange)="onStartDateChange()"
+          required
+        />
+
+      </div>
+
+      <div class="form-field">
+
+        <label for="startTime">
+          Ora de început (opțional)
+        </label>
+
+        <input
+          id="startTime"
+          type="time"
+          name="startTime"
+          [(ngModel)]="startTime"
+        />
+
+        <button
+          type="button"
+          class="btn-current-time"
+          (click)="useCurrentTime()"
+        >
+          Folosește ora actuală
+        </button>
+
+      </div>
+
+    </div>
+
+    <small class="hint">
+      Dacă nu specifici ora de început, va fi utilizată
+      ora curentă.
+    </small>
+
+    <h3>Finalizarea restricției</h3>
+
+    <div class="date-row">
+
+      <div class="form-field">
+
+        <label for="endDate">
+          Data estimată de sfârșit *
+        </label>
+
+        <input
+          id="endDate"
+          type="date"
+          name="endDate"
+          [(ngModel)]="endDate"
+          [min]="minEndDate"
+          required
+        />
+
+      </div>
+
+      <div class="form-field">
+
+        <label for="endTime">
+          Ora estimată de sfârșit (opțional)
+        </label>
+
+        <input
+          id="endTime"
+          type="time"
+          name="endTime"
+          [(ngModel)]="endTime"
+        />
+
+      </div>
+
+    </div>
+
+    <small class="hint">
+      Dacă nu cunoști ora finalizării, restricția va fi
+      considerată valabilă până la sfârșitul zilei selectate.
+    </small>
+
+    @if (errorMessage) {
+      <p class="error" role="alert">
+        {{ errorMessage }}
+      </p>
+    }
+
+    @if (successMessage) {
+      <p class="success">
+        {{ successMessage }}
+      </p>
+    }
+
+    <button
+    type="submit"
+    class="btn-submit"
+    [disabled]="reportForm.invalid || points.length < 2 || loading"
+    >
+    {{ loading ? 'Se salvează...' : 'Trimite raportarea' }}
+    </button>
+
+  </form>
+
+</div>

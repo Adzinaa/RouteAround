@@ -1,1 +1,61 @@
-<p>navbar works!</p>
+<nav class="navbar">
+
+  <a routerLink="/" class="brand">RouteAround</a>
+
+  <div class="nav-links">
+
+    <a routerLink="/map" routerLinkActive="active">
+      Hartă
+    </a>
+
+    @if (auth.isAuthenticated()) {
+
+      <a routerLink="/report-closure" routerLinkActive="active">
+        Raportează
+      </a>
+
+      <a routerLink="/my-reports" routerLinkActive="active">
+        Raportările mele
+      </a>
+
+    }
+
+    <a routerLink="/dashboard" routerLinkActive="active">
+      Dashboard
+    </a>
+
+    @if (auth.isAdmin()) {
+
+      <a routerLink="/admin" routerLinkActive="active">
+        Admin
+      </a>
+
+    }
+
+  </div>
+
+  <div class="nav-auth">
+
+    @if (auth.currentUser(); as user) {
+
+      <span class="user-name">{{ user.name }}</span>
+
+      <button class="btn-logout" (click)="logout()">
+        Deconectare
+      </button>
+
+    } @else {
+
+      <a routerLink="/login" routerLinkActive="active">
+        Autentificare
+      </a>
+
+      <a routerLink="/register" class="btn-register">
+        Înregistrare
+      </a>
+
+    }
+
+  </div>
+
+</nav>

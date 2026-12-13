@@ -1,1 +1,123 @@
-<p>dashboard works!</p>
+<div class="dashboard-page">
+  <header class="dashboard-header">
+    <div>
+      <h1>Statistici restricții rutiere</h1>
+      @if (stats(); as data) {
+        <p class="subtitle">
+          Actualizat la {{ data.updatedAt | date: 'dd.MM.yyyy, HH:mm:ss' }}
+        </p>
+      }
+    </div>
+    <button type="button" class="btn-refresh" (click)="loadStats()" [disabled]="loading()">
+      {{ loading() ? 'Se încarcă...' : 'Reîmprospătează' }}
+    </button>
+  </header>
+
+  @if (error(); as errorMsg) {
+    <div class="error-banner">{{ errorMsg }}</div>
+  }
+
+  @if (stats(); as data) {
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Total închideri</span>
+        <strong class="kpi-value">{{ data.total }}</strong>
+      </div>
+      <div class="kpi-card active">
+        <span class="kpi-label">Active acum</span>
+        <strong class="kpi-value">{{ data.active }}</strong>
+      </div>
+      <div class="kpi-card upcoming">
+        <span class="kpi-label">Programate</span>
+        <strong class="kpi-value">{{ data.upcoming }}</strong>
+      </div>
+      <div class="kpi-card expired">
+        <span class="kpi-label">Expirate</span>
+        <strong class="kpi-value">{{ data.expired }}</strong>
+      </div>
+    </section>
+
+    <section class="details-grid">
+      <div class="panel">
+        <h2>Distribuție după motiv</h2>
+        <table class="stats-table">
+          <thead>
+            <tr>
+              <th>Motiv</th>
+              <th>Active</th>
+              <th>Total</th>
+              <th>Pondere</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of data.byReason; track item.reason) {
+              <tr>
+                <td>
+                  <span class="dot" [style.background-color]="item.color"></span>
+                  {{ item.label }}
+                </td>
+                <td>{{ item.activeCount }}</td>
+                <td>{{ item.count }}</td>
+                <td>{{ item.percentage }}%</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h2>Cele mai afectate artere</h2>
+        @if (data.topStreets.length > 0) {
+          <ul class="street-list">
+            @for (item of data.topStreets; track item.street) {
+              <li>
+                <span>{{ item.street }}</span>
+                <strong>{{ item.count }}</strong>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="empty-note">Nu există nume de străzi completate în atribute.</p>
+        }
+      </div>
+    </section>
+  }
+
+  <section class="panel heatmap-section">
+    <div class="heatmap-header">
+      <div>
+        <h2>Hartă densitate restricții (Heatmap)</h2>
+        <p class="subtitle">Zonele din București cu cea mai mare concentrare de străzi închise</p>
+      </div>
+
+      <div class="heatmap-controls">
+        <div class="scope-switch">
+          <button
+            type="button"
+            [class.active]="heatmapScope() === 'active'"
+            (click)="setHeatmapScope('active')"
+          >
+            Active acum
+          </button>
+          <button
+            type="button"
+            [class.active]="heatmapScope() === 'all'"
+            (click)="setHeatmapScope('all')"
+          >
+            Toate (istoric)
+          </button>
+        </div>
+
+        <div class="heatmap-legend">
+          <div class="heatmap-gradient"></div>
+          <div class="heatmap-labels">
+            <span>Densitate mică</span>
+            <span>Densitate mare</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div #heatmapMapNode class="heatmap-map-view"></div>
+  </section>
+</div>

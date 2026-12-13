@@ -1,5 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Navbar } from './components/navbar/navbar';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 import { auth, db } from './services/firebase';
 import { signInWithEmailAndPassword, signOut } from 'firebase/auth';
@@ -7,9 +9,9 @@ import { doc, getDoc } from 'firebase/firestore';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, Navbar],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
 export class App {
   protected readonly title = signal('route-around');

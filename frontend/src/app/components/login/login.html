@@ -1,1 +1,43 @@
-<p>login works!</p>
+<div class="login-container">
+
+  <h1>Autentificare</h1>
+  <p>Conectează-te la contul RouteAround.</p>
+
+  <form #loginForm="ngForm" (ngSubmit)="login()">
+
+    <label>Email</label>
+    <input
+      type="email"
+      name="email"
+      [(ngModel)]="email"
+      required
+      email
+    />
+
+    <label>Parolă</label>
+    <input
+      type="password"
+      name="password"
+      [(ngModel)]="password"
+      required
+    />
+
+    @if (errorMessage) {
+      <p class="error">{{ errorMessage }}</p>
+    }
+
+    <button
+      type="submit"
+      [disabled]="loginForm.invalid || loading"
+    >
+      {{ loading ? 'Se autentifică...' : 'Autentificare' }}
+    </button>
+
+  </form>
+
+  <p>
+    Nu ai un cont?
+    <a routerLink="/register">Înregistrează-te</a>
+  </p>
+
+</div>
