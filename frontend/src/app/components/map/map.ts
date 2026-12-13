@@ -17,6 +17,8 @@ import GraphicsLayer from '@arcgis/core/layers/GraphicsLayer';
 import Point from '@arcgis/core/geometry/Point';
 import SimpleMarkerSymbol from '@arcgis/core/symbols/SimpleMarkerSymbol';
 import { RoutingService } from '../../services/routing';
+import { executeQueryJSON } from '@arcgis/core/rest/query';
+import Query from '@arcgis/core/rest/support/Query';
 
 type ValidityMode = 'active' | 'upcoming' | 'expired' | 'all';
 
@@ -225,13 +227,13 @@ export class Map implements OnInit, OnDestroy {
     this.cdr.detectChanges();
   }
 
-  private buildValidityClause(): string | null {
-    if (this.validityFilter === 'all') return null;
+  private buildValidityClause(mode: ValidityMode = this.validityFilter): string | null {
+    if (mode === 'all') return null;
 
     const nowLiteral = (isDate: boolean) =>
       isDate ? 'CURRENT_TIMESTAMP' : `'${new Date().toISOString()}'`;
 
-    if (this.validityFilter === 'active') {
+    if (mode === 'active') {
       const parts: string[] = [];
       if (this.statusFieldName) {
         parts.push(`(${this.statusFieldName} IS NULL OR LOWER(${this.statusFieldName}) <> 'expired')`);
@@ -249,12 +251,12 @@ export class Map implements OnInit, OnDestroy {
       return parts.length > 0 ? parts.join(' AND ') : null;
     }
 
-    if (this.validityFilter === 'upcoming') {
+    if (mode === 'upcoming') {
       if (!this.startFieldInfo) return '1 = 0';
       return `${this.startFieldInfo.name} > ${nowLiteral(this.startFieldInfo.isDate)}`;
     }
 
-    if (this.validityFilter === 'expired') {
+    if (mode === 'expired') {
       const expiredParts: string[] = [];
       if (this.statusFieldName) {
         expiredParts.push(`LOWER(${this.statusFieldName}) = 'expired'`);
@@ -463,17 +465,36 @@ export class Map implements OnInit, OnDestroy {
       this.cdr.detectChanges();
 
       try {
-        const rezultat = await this.routingService.calculeazaTraseu(plecare, punct);
+        const bariere = await this.getActiveClosures();
+        const rezultat = await this.routingService.calculeazaTraseu(plecare, punct, bariere);
         rezultat.traseu.symbol = new SimpleLineSymbol({ color: '#2563eb', width: 5 });
         this.routeLayer.add(rezultat.traseu);
-        this.routeMessage = `${rezultat.km.toFixed(1)} km · ${Math.round(rezultat.minute)} min`;
+        this.routeMessage =
+          `${rezultat.km.toFixed(1)} km · ${Math.round(rezultat.minute)} min` +
+          ` · ocolește ${bariere.length} străzi închise`;
         this.hasRoute = true;
-      } catch {
+      } catch (eroare) {
+        console.error(eroare);
         this.routeMessage = 'Nu s-a putut calcula traseul.';
         this.hasRoute = true;
       }
       this.cdr.detectChanges();
     });
+  }
+
+  // strazile inchise active acum, transformate in bariere pentru rutare (t20)
+  // foloseste aceeasi conditie ca filtrul "active acum" al hartii
+  private async getActiveClosures(): Promise<Graphic[]> {
+    if (!this.view) return [];
+
+    const query = new Query({
+      where: this.buildValidityClause('active') ?? '1 = 1',
+      returnGeometry: true,
+      outSpatialReference: this.view.spatialReference,
+    });
+
+    const rezultat = await executeQueryJSON(environment.arcgis.closuresLayerUrl, query);
+    return rezultat.features;
   }
 
   // butonul calculeaza traseu
