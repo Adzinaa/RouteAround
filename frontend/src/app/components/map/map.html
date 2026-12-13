@@ -62,4 +62,21 @@
       }
     }
   </aside>
+
+  <!-- panoul pentru traseu (t19) -->
+  <div class="route-panel">
+    @if (routeMode) {
+      <button type="button" class="route-btn secondary" (click)="clearRoute()">Anulează</button>
+    } @else {
+      <button type="button" class="route-btn" (click)="startRoute()">Calculează traseu</button>
+    }
+
+    @if (routeMessage) {
+      <p class="route-message">{{ routeMessage }}</p>
+    }
+
+    @if (hasRoute) {
+      <button type="button" class="btn-link" (click)="clearRoute()">Șterge traseul</button>
+    }
+  </div>
 </div>

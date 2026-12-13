@@ -195,3 +195,39 @@
   font-size: 11px;
   color: #64748b;
 }
+
+/* panoul pentru traseu (t19) */
+.route-panel {
+  position: absolute;
+  bottom: 32px;
+  left: 16px;
+  width: 240px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  color: #1e293b;
+  z-index: 10;
+}
+
+.route-btn {
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.route-btn.secondary {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.route-message {
+  margin: 10px 0 4px;
+  font-size: 14px;
+}
